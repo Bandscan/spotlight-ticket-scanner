@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Spotlight Ticket Checker</title>
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    margin-top: 100px;
+}
+
+.valid {
+    color: green;
+    font-size: 35px;
+}
+
+.invalid {
+    color: red;
+    font-size: 35px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Spotlight Event</h1>
+
+<div id="result"></div>
+
+<script>
+
+const validTickets = [
+"SP001",
+"SP002",
+"SP003",
+"SP004"
+];
+
+const url = new URLSearchParams(window.location.search);
+const ticketID = url.get("ticket");
+
+if (validTickets.includes(ticketID)) {
+
+document.getElementById("result").innerHTML =
+"<p class='valid'>✅ VALID TICKET</p>" +
+"<p>Ticket ID: " + ticketID + "</p>";
+
+} else {
+
+document.getElementById("result").innerHTML =
+"<p class='invalid'>❌ INVALID TICKET</p>";
+
+}
+
+</script>
+
+</body>
+</html>
